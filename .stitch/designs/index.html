@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Aurelia Estates | Exceptional Living</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed-variant": "#5d4201",
+                    "surface-dim": "#e1d9d0",
+                    "inverse-on-surface": "#f8efe6",
+                    "on-secondary-fixed-variant": "#474746",
+                    "tertiary": "#5d5f5f",
+                    "surface-tint": "#775a19",
+                    "outline": "#7f7667",
+                    "on-secondary": "#ffffff",
+                    "on-background": "#1e1b16",
+                    "on-surface-variant": "#4e4639",
+                    "on-primary-container": "#4e3700",
+                    "on-tertiary-fixed-variant": "#454747",
+                    "secondary-fixed": "#e5e2e1",
+                    "on-secondary-container": "#636262",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary-fixed": "#1c1b1b",
+                    "glass-surface": "rgba(255, 255, 255, 0.7)",
+                    "obsidian": "#1A1A1A",
+                    "secondary-fixed-dim": "#c8c6c5",
+                    "primary-fixed-dim": "#e9c176",
+                    "inverse-surface": "#34302a",
+                    "surface-container-highest": "#e9e1d8",
+                    "primary": "#775a19",
+                    "background": "#fff8f3",
+                    "charcoal": "#4B4B4B",
+                    "primary-container": "#c5a059",
+                    "surface-variant": "#e9e1d8",
+                    "error": "#ba1a1a",
+                    "surface-bright": "#fff8f3",
+                    "tertiary-fixed-dim": "#c6c6c7",
+                    "on-error": "#ffffff",
+                    "primary-fixed": "#ffdea5",
+                    "surface-container-high": "#efe7de",
+                    "on-primary": "#ffffff",
+                    "outline-variant": "#d1c5b4",
+                    "alabaster": "#FAFAFA",
+                    "on-tertiary-container": "#393b3b",
+                    "surface": "#fff8f3",
+                    "surface-container": "#f5ede4",
+                    "tertiary-container": "#a4a5a5",
+                    "surface-container-low": "#fbf2e9",
+                    "on-surface": "#1e1b16",
+                    "champagne": "#C5A059",
+                    "secondary": "#5f5e5e",
+                    "on-primary-fixed": "#261900",
+                    "inverse-primary": "#e9c176",
+                    "error-container": "#ffdad6",
+                    "surface-container-lowest": "#ffffff",
+                    "tertiary-fixed": "#e2e2e2",
+                    "on-error-container": "#93000a",
+                    "secondary-container": "#e2dfde",
+                    "on-tertiary-fixed": "#1a1c1c"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "section-gap": "6rem",
+                    "container-padding-desktop": "4rem",
+                    "container-padding-mobile": "1.5rem",
+                    "gutter": "1.5rem"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Playfair Display"],
+                    "display-lg-mobile": ["Playfair Display"],
+                    "headline-md": ["Playfair Display"],
+                    "body-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "display-lg": ["Playfair Display"],
+                    "headline-lg": ["Playfair Display"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["32px", {"lineHeight": "1.2", "fontWeight": "400"}],
+                    "display-lg-mobile": ["40px", {"lineHeight": "1.2", "fontWeight": "400"}],
+                    "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "0.02em", "fontWeight": "400"}],
+                    "headline-lg": ["48px", {"lineHeight": "1.2", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .hero-gradient {
+            background: linear-gradient(to bottom, rgba(26, 26, 26, 0.3), rgba(26, 26, 26, 0.6));
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-champagne/30 overflow-x-hidden">
+<!-- Top Navigation Bar -->
+<nav class="fixed top-0 w-full z-50 flex justify-between items-center px-container-padding-desktop py-6 bg-glass-surface backdrop-blur-md border-b border-outline-variant/30 shadow-sm transition-all duration-300 ease-in-out">
+<div class="font-headline-md text-headline-md text-on-surface tracking-tight font-bold">Aurelia Estates</div>
+<div class="hidden md:flex gap-12">
+<a class="font-body-md text-body-md text-primary font-bold border-b-2 border-primary hover:text-primary transition-colors duration-300" href="#">Collections</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Advisors</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Locations</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors duration-300" href="#">Journal</a>
+</div>
+<button class="bg-champagne text-on-primary px-8 py-3 rounded-none font-label-md uppercase tracking-widest hover:bg-primary transition-all duration-300 shadow-sm">
+            Schedule Tour
+        </button>
+</nav>
+<!-- Hero Section -->
+<section class="relative h-screen w-full flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img alt="Luxury Modern Villa" class="w-full h-full object-cover" data-alt="A breathtaking widescreen cinematic shot of a multi-story ultra-modern architectural villa at twilight. The structure features clean geometric lines, floor-to-ceiling glass walls that reveal warm glowing interior lights, and white limestone surfaces. The surrounding landscape includes manicured lush greenery and a mirror-like reflection pool. The atmosphere is serene and exclusive, captured with high-end architectural photography techniques in a minimal luxury style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhyIsu7PEUYl_fJG1HO6sHeN5nHNCDft1Cv0gWPsCNv19q9cV_Feu7tWZ_4valn8U6igdXxCk39CN1aqSx7ZsBFes_krGSG05nn0DdUrXWZxvHlbS_KKlMOqckc4qSPSd0pGP1K4daQ5iCnqyD7ncjxsGpPu-tlTcRUIYgKbeIXun8st2IOAvsbF7WqUhuuQU-8HAc5e8HboMlowZv2Qn5fYHyEWvorHTly4IPCsh6jGbX9kp4ehAQEEh34S_TiUfQipk8yLQrATs"/>
+<div class="absolute inset-0 hero-gradient"></div>
+</div>
+<div class="relative z-10 text-center max-w-4xl px-container-padding-mobile">
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-white mb-8">Exceptional Living Begins Here</h1>
+<div class="flex flex-wrap justify-center gap-12 md:gap-24 mt-16">
+<div class="text-center">
+<p class="font-display-lg text-headline-md text-white">340+</p>
+<p class="font-label-md text-alabaster/80 uppercase">Projects</p>
+</div>
+<div class="text-center">
+<p class="font-display-lg text-headline-md text-white">24</p>
+<p class="font-label-md text-alabaster/80 uppercase">Awards</p>
+</div>
+<div class="text-center">
+<p class="font-display-lg text-headline-md text-white">12</p>
+<p class="font-label-md text-alabaster/80 uppercase">Locations</p>
+</div>
+</div>
+</div>
+<div class="absolute bottom-12 left-1/2 -translate-x-1/2 animate-bounce">
+<span class="material-symbols-outlined text-white text-4xl">keyboard_double_arrow_down</span>
+</div>
+</section>
+<!-- Featured Properties -->
+<section class="py-section-gap px-container-padding-desktop bg-surface max-w-[1600px] mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+<div>
+<span class="text-champagne font-label-md uppercase tracking-[0.2em] mb-4 block">Curated Selection</span>
+<h2 class="font-headline-lg text-obsidian">Featured Properties</h2>
+</div>
+<a class="font-label-md text-primary border-b border-primary pb-1 hover:text-on-surface-variant transition-colors" href="#">VIEW ALL COLLECTIONS</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Property Card 1 -->
+<div class="group cursor-pointer">
+<div class="overflow-hidden mb-6 relative">
+<img alt="Property One" class="w-full aspect-[4/5] object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A minimalist architectural photograph of a contemporary white mansion with sharp angles and expansive glass balconies. The property is set against a clear blue sky, emphasizing the stark white facade and the luxury of negative space. Pristine landscaping and a glimpse of a turquoise pool are visible at the base. The lighting is bright and crisp, highlighting the clean textures of the concrete and glass." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_shLMecTpJZ2s3ZJ5IyLZ4rTmMtBQYbWlNXargvu_D4cymA39RY7dz6iI5fjjZN2x_aLArfZMU2GhlhDtzxXX_yqJDV8IY5AMNF487CvbNDIScpeJe9sN_WUwvuUEV3yLy53aKqsl08n_cOvGJM-mfiNmKT5lpgldLEn1HGvUVfAJyJTW7fy8uNbWpk8qC3T6RvsNvyBF52CiXInG4ZHHGVE8J3TxLlDMIGPhw09OEB-7D8zV3iNF5SKwalvlfPqztvX-F9Q0QoA"/>
+<div class="absolute top-4 right-4 bg-obsidian text-white px-4 py-1 font-label-md text-xs uppercase tracking-widest">Exclusive</div>
+</div>
+<div class="space-y-2">
+<p class="font-label-md text-champagne uppercase">Beverly Hills, CA</p>
+<h3 class="font-headline-md text-obsidian text-2xl">The Obsidian Pavilion</h3>
+<div class="flex justify-between items-center pt-4 border-t border-outline-variant/30">
+<div class="flex gap-4 font-label-md text-on-surface-variant text-xs">
+<span>5 BEDS</span>
+<span>6 BATHS</span>
+<span>8,400 SQFT</span>
+</div>
+<p class="font-body-lg text-primary font-bold">$12,500,000</p>
+</div>
+</div>
+</div>
+<!-- Property Card 2 -->
+<div class="group cursor-pointer">
+<div class="overflow-hidden mb-6 relative">
+<img alt="Property Two" class="w-full aspect-[4/5] object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A luxurious coastal estate captured during the golden hour, featuring Mediterranean-inspired modern architecture with terracotta accents and white walls. The property overlooks a calm ocean horizon with a seamless infinity pool merging into the sea. Lush tropical palms and minimalist outdoor furniture create an atmosphere of tranquil exclusivity. The lighting is warm and amber-toned, enhancing the premium feel of the estate." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHjgRa0JC0lDKXbwkpN3N-lWiyVf_ae1t34A_wLFgYA7kY-M7W6qK2cKagyApvmrc09R6vn6Dd4NnZJtO_wcxI9miaSWT2cAquHpgBOgAkanFW0d1_cpBOORKTFlr0YGpq8MOLhahkbN4erlxRGOX2Bf_JWNgEn0x7hHwROZs_QzoyhQdjxOlPkxWgCB5pIuZzg6U16L72up0Abcu9bwJlbN_TqOgYG2Y79T0BK2RCLNxqrdINM3SITI_yyX5mTYRuAPJRo8-bAlU"/>
+</div>
+<div class="space-y-2">
+<p class="font-label-md text-champagne uppercase">Malibu, CA</p>
+<h3 class="font-headline-md text-obsidian text-2xl">Azure Horizon Estate</h3>
+<div class="flex justify-between items-center pt-4 border-t border-outline-variant/30">
+<div class="flex gap-4 font-label-md text-on-surface-variant text-xs">
+<span>4 BEDS</span>
+<span>5 BATHS</span>
+<span>6,200 SQFT</span>
+</div>
+<p class="font-body-lg text-primary font-bold">$8,900,000</p>
+</div>
+</div>
+</div>
+<!-- Property Card 3 -->
+<div class="group cursor-pointer">
+<div class="overflow-hidden mb-6 relative">
+<img alt="Property Three" class="w-full aspect-[4/5] object-cover transition-transform duration-700 group-hover:scale-110" data-alt="A sleek, modern architectural masterpiece situated in a lush forest setting. The building uses a combination of dark charred wood, black steel beams, and massive glass panels to integrate with the surrounding nature. Inside, warm accent lighting glows through the windows, creating a cozy yet sophisticated contrast with the cool forest tones. The composition is structured and architectural, focusing on the harmony between the man-made structure and the environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDwQWDQfVjRSvmTRQAiY2XN5vIl05eSnaAeIDpb3b2zewlGh3NYreTup1DqF9CidoAsqUuYnBd73kxfGiLdvwD6qP3YXl-OWanLpazDy8qgEYwCcf5dEKObpqw30mcnaOp1_q6VhyNGx0Tl5p9_3KXx9Bra2VEJcobsP5QCLgaqsM5a-gMMmHk9YR2hKTuiVQ2Pdf4vgcxIkDNBtf7g7wpV7RwOSpA4uQynbVr0i004H-BH-BnlxSwuOX8eWf4VVWCPba020m3WJ6k"/>
+</div>
+<div class="space-y-2">
+<p class="font-label-md text-champagne uppercase">Aspen, CO</p>
+<h3 class="font-headline-md text-obsidian text-2xl">The Silver Leaf Retreat</h3>
+<div class="flex justify-between items-center pt-4 border-t border-outline-variant/30">
+<div class="flex gap-4 font-label-md text-on-surface-variant text-xs">
+<span>6 BEDS</span>
+<span>7 BATHS</span>
+<span>10,500 SQFT</span>
+</div>
+<p class="font-body-lg text-primary font-bold">$15,200,000</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Amenities Section -->
+<section class="py-section-gap bg-surface-container relative">
+<div class="px-container-padding-desktop max-w-[1600px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-24 items-center">
+<div class="relative order-2 lg:order-1">
+<div class="aspect-square relative z-10">
+<img alt="Amenities" class="w-full h-full object-cover" data-alt="A close-up, high-fashion lifestyle shot of a pristine luxury infinity pool at sunset. The water is perfectly still, reflecting the violet and orange hues of the sky. In the background, minimal white outdoor loungers and a glass-walled clubhouse are visible. The scene exudes peace, high-end design, and architectural excellence, using a palette of deep blues, soft creams, and golden light." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8bywX4BqXtV3927GBdfApaTB64kkOxzCSibVVX4QpBK7KsaHpC5Zv5QNVmpbih2mb9MLsqQqgKnsq7ZlWonHp1xy4Ltpt67rKGds2oxTWS2ffYzBll-KrKBoUd85O7Us7eRtvQc5j-mjTK_99g8bajUqgsP1f06fFOUcnpGZcEuZHAgHAsxs2XIgDtn8pR0QHu4kTQGA44luEvEXJm0dU1w2Ssofkf8vB7JqwzZWsU-OzJnTlO1XK_khiXV5QuKa2K49QoyZuAao"/>
+</div>
+<div class="absolute -top-12 -left-12 w-64 h-64 bg-champagne/10 -z-0"></div>
+<div class="absolute -bottom-12 -right-12 w-64 h-64 bg-primary/10 -z-0"></div>
+</div>
+<div class="order-1 lg:order-2">
+<span class="text-champagne font-label-md uppercase tracking-[0.2em] mb-4 block">Lifestyle &amp; Comfort</span>
+<h2 class="font-headline-lg text-obsidian mb-8">Unrivaled Excellence</h2>
+<p class="font-body-lg text-on-surface-variant mb-12 max-w-xl">Every Aurelia estate is more than just a home; it is a meticulously crafted sanctuary designed to elevate every aspect of modern existence.</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-champagne text-3xl">meeting_room</span>
+<div>
+<h4 class="font-label-md text-obsidian text-lg mb-1">Private Clubhouse</h4>
+<p class="text-on-surface-variant text-sm">Exclusive lounge areas and curated social spaces for residents.</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-champagne text-3xl">pool</span>
+<div>
+<h4 class="font-label-md text-obsidian text-lg mb-1">Infinity Pool</h4>
+<p class="text-on-surface-variant text-sm">Heated Olympic-sized pools with panoramic sunset views.</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-champagne text-3xl">fitness_center</span>
+<div>
+<h4 class="font-label-md text-obsidian text-lg mb-1">State-of-the-art Gym</h4>
+<p class="text-on-surface-variant text-sm">Premium equipment and personalized wellness programs.</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-champagne text-3xl">home_iot_device</span>
+<div>
+<h4 class="font-label-md text-obsidian text-lg mb-1">Smart Integration</h4>
+<p class="text-on-surface-variant text-sm">Fully automated environments controlled by intuitive AI.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Testimonials Section -->
+<section class="py-section-gap px-container-padding-desktop bg-background overflow-hidden">
+<div class="text-center mb-16">
+<span class="text-champagne font-label-md uppercase tracking-[0.2em] mb-4 block">Refined Perspectives</span>
+<h2 class="font-headline-lg text-obsidian">Resident Stories</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter max-w-[1400px] mx-auto">
+<div class="p-12 border border-outline-variant/30 flex flex-col justify-between h-[400px] hover:border-champagne/50 transition-colors duration-500">
+<span class="material-symbols-outlined text-champagne text-5xl opacity-40">format_quote</span>
+<p class="font-body-lg text-on-surface italic leading-relaxed">"The attention to architectural detail in our Malibu home is simply staggering. Aurelia Estates didn't just sell us a property; they curated a masterpiece of living space."</p>
+<div class="mt-8">
+<p class="font-label-md text-obsidian uppercase tracking-wider">Alexander Thorne</p>
+<p class="text-xs text-on-surface-variant uppercase">Creative Director, London</p>
+</div>
+</div>
+<div class="p-12 bg-obsidian text-white flex flex-col justify-between h-[400px] shadow-xl">
+<span class="material-symbols-outlined text-champagne text-5xl opacity-40">format_quote</span>
+<p class="font-body-lg text-alabaster italic leading-relaxed">"Security and privacy were our primary concerns. Aurelia delivered a fortress disguised as a sanctuary. Their advisors are truly in a class of their own."</p>
+<div class="mt-8">
+<p class="font-label-md text-primary-fixed uppercase tracking-wider">Sofia Rodriguez</p>
+<p class="text-xs text-primary-fixed-dim/70 uppercase">Venture Capitalist, Geneva</p>
+</div>
+</div>
+<div class="p-12 border border-outline-variant/30 flex flex-col justify-between h-[400px] hover:border-champagne/50 transition-colors duration-500">
+<span class="material-symbols-outlined text-champagne text-5xl opacity-40">format_quote</span>
+<p class="font-body-lg text-on-surface italic leading-relaxed">"Every morning waking up in the Aspen retreat feels like living within a gallery. The way they handle light and space is transformative to one's well-being."</p>
+<div class="mt-8">
+<p class="font-label-md text-obsidian uppercase tracking-wider">Dr. Julian Vance</p>
+<p class="text-xs text-on-surface-variant uppercase">Philanthropist, Tokyo</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Call to Action / Newsletter -->
+<section class="py-section-gap relative">
+<div class="absolute inset-0 z-0">
+<img alt="Background" class="w-full h-full object-cover grayscale opacity-30" data-alt="A monochromatic, high-contrast architectural detail shot of a spiraling staircase made of polished white marble and dark wood. The image emphasizes the abstract, rhythmic patterns of luxury construction. Soft, diffused overhead lighting creates subtle gradients of gray and white, embodying a sophisticated and calm minimalist aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRLhkh4mn8_-mwW0VSshtZSksy46MdQ-77VxdhezrCj5iWMVjvjYFfRqLURSEfOF0KM8YAQ2sNEnD1_Hb4eGC_Njh1AyEL8ja-C_XW_UGD6c6QxRcVql_WvAKzMVKfBuUd47C3kxhvWNMrIGHvVPAVnyIC7mDgN__k3Sj4m4yUqgekw7OlWvDLqdDarsFmGq3O3KdA--rqoFlgZv9gNk-8StXNiIsMIaGeJS9XwT49pZ1EZ_DG4s6MOM1JVdh0OuMeRrkAwSe0L_o"/>
+</div>
+<div class="relative z-10 px-container-padding-desktop text-center max-w-3xl mx-auto">
+<h2 class="font-display-lg text-headline-lg text-obsidian mb-8">Join the Inner Circle</h2>
+<p class="font-body-lg text-on-surface-variant mb-12">Receive exclusive access to off-market listings and our quarterly architectural journal.</p>
+<form class="flex flex-col md:flex-row gap-4">
+<input class="flex-grow bg-white border-outline-variant/50 border-b p-4 focus:ring-0 focus:border-champagne transition-all bg-transparent" placeholder="Email Address" type="email"/>
+<button class="bg-obsidian text-white px-12 py-4 font-label-md uppercase tracking-[0.2em] hover:bg-champagne transition-all" type="submit">Subscribe</button>
+</form>
+</div>
+</section>
+<!-- Footer -->
+<footer class="w-full px-container-padding-desktop py-section-gap grid grid-cols-1 md:grid-cols-4 gap-gutter border-t border-outline-variant/20 bg-surface">
+<div class="space-y-6">
+<div class="font-headline-md text-headline-md text-on-surface">Aurelia Estates</div>
+<p class="font-body-md text-on-surface-variant max-w-xs">Redefining the standards of architectural luxury and bespoke living experiences globally.</p>
+</div>
+<div class="space-y-4">
+<h5 class="font-label-md text-obsidian uppercase tracking-widest">Navigation</h5>
+<ul class="space-y-2">
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Collections</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Advisors</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Locations</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Journal</a></li>
+</ul>
+</div>
+<div class="space-y-4">
+<h5 class="font-label-md text-obsidian uppercase tracking-widest">Legal</h5>
+<ul class="space-y-2">
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Cookie Policy</a></li>
+</ul>
+</div>
+<div class="space-y-4">
+<h5 class="font-label-md text-obsidian uppercase tracking-widest">Connect</h5>
+<ul class="space-y-2">
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Instagram</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">LinkedIn</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Twitter</a></li>
+<li><a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Contact</a></li>
+</ul>
+</div>
+<div class="col-span-1 md:col-span-4 pt-12 mt-12 border-t border-outline-variant/10 flex flex-col md:flex-row justify-between gap-6">
+<p class="font-body-md text-on-surface-variant text-sm opacity-80">© 2024 Aurelia Estates. Architectural Excellence.</p>
+<div class="flex gap-8">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary">language</span>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary">share</span>
+</div>
+</div>
+</footer>
+<script>
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section > div').forEach(el => {
+            el.classList.add('transition-all', 'duration-1000', 'opacity-0', 'translate-y-10');
+            observer.observe(el);
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('py-4', 'bg-white/90');
+                nav.classList.remove('py-6', 'bg-glass-surface');
+            } else {
+                nav.classList.remove('py-4', 'bg-white/90');
+                nav.classList.add('py-6', 'bg-glass-surface');
+            }
+        });
+    </script>
+</body></html>
